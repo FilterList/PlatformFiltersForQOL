@@ -19,5 +19,5 @@ reddit.com##.sidecontentbox > .title
 reddit.com##.happening-now
 reddit.com##.trending-subreddits-content
 reddit.com##.fixed.m\:block.hidden.order-first.isolate.theme-rpl.left-sidebar
-! New Reddit Filters
-! Nothing here because I don't use the terrible new layout
+! remove AI posts from r/RagnarokOnline
+reddit.com##[id*="thing_"] span:has-text(/(ai creative|ai project)/i):upward([id*="thing_"])
