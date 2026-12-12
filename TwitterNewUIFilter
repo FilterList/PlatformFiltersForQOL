@@ -1,6 +1,10 @@
 ! Title: PFQ/TwitterNewUIFilter
 ! Expires: 7 hours
 $removeparam=/^(s|t|a)$/,domain=x.com|twitter.com,doc
+! Square Profile Pictures
+x.com,twitter.com##div[class^="x-avatar"]:style(border-radius:10px!important;)
+x.com,twitter.com##div[class^="x-avatar"]:upward(span):style(border-radius:10px!important;)
+x.com,twitter.com##div[class^="x-avatar"]:upward(span):upward(span):style(border-radius:10px!important;)
 ! Useless right Nav elements - premium, news, trending, sports, who to follow
 x.com,twitter.com##aside section:has(a[href="/i/premium_sign_up"])
 x.com,twitter.com##aside section:has(h2:has-text(/^Today.s News$/))
