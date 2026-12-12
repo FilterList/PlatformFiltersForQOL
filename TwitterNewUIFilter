@@ -31,8 +31,6 @@ x.com,twitter.com##li[data-index]:has(a[href^="/i/connect_people"])
 x.com,twitter.com##li[data-index]:has(h2:has-text(/^Who to follow$/))
 ! Post view - remove discover more
 x.com,twitter.com##li[data-index]:has(h2:has-text(/^Discover more$/))
-! List posts - remove repost/retweet
-x.com,twitter.com##li[data-index]:has(a:has-text(/reposted/i))
 ! Floating Grok button
 x.com,twitter.com##[data-slot="xds-dock-window"]:has(> button[aria-label="Expand Grok"])
 ! Ads item in the More menu
