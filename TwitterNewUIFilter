@@ -5,6 +5,10 @@ $removeparam=/^(s|t|a)$/,domain=x.com|twitter.com,doc
 x.com,twitter.com##div[class^="x-avatar"]:style(border-radius:10px!important;)
 x.com,twitter.com##div[class^="x-avatar"]:upward(span):style(border-radius:10px!important;)
 x.com,twitter.com##div[class^="x-avatar"]:upward(span):upward(span):style(border-radius:10px!important;)
+! Mobile Browser
+x.com,twitter.com##span[class^="text-headline2"]:has-text(/Never miss what’s happening/i):upward(div):upward(div)
+x.com,twitter.com##a[href*="ads.x.com"]
+x.com,twitter.com##a[href*="/i/premium_sign_up"]
 ! Useless right Nav elements - premium, news, trending, sports, who to follow
 x.com,twitter.com##aside section:has(a[href="/i/premium_sign_up"])
 x.com,twitter.com##aside section:has(h2:has-text(/^Today.s News$/))
