@@ -1,4 +1,4 @@
-! Title: PFQ/TwitterFilter
+! Title: PFQ/TwitterNewUIFilter
 ! Expires: 7 hours
 $removeparam=/^(s|t|a)$/,domain=x.com|twitter.com,doc
 ! Useless right Nav elements - premium, news, trending, sports, who to follow
