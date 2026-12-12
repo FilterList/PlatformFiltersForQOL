@@ -15,6 +15,9 @@ https://raw.githubusercontent.com/FilterList/PlatformFiltersForQOL/refs/heads/ma
 ```
 #### Twitter
 ```
+https://raw.githubusercontent.com/FilterList/PlatformFiltersForQOL/refs/heads/main/TwitterNewUIFilter
+```
+```
 https://raw.githubusercontent.com/FilterList/PlatformFiltersForQOL/refs/heads/main/TwitterFilter
 ```
 ```
