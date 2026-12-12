@@ -1,0 +1,47 @@
+! Title: PFQ/TwitterFilter
+! Expires: 7 hours
+$removeparam=/^(s|t|a)$/,domain=x.com|twitter.com,doc
+! Useless right Nav elements - premium, news, trending, sports, who to follow
+x.com,twitter.com##aside section:has(a[href="/i/premium_sign_up"])
+x.com,twitter.com##aside section:has(h2:has-text(/^Today.s News$/))
+x.com,twitter.com##aside section:has(h2:has-text(/^What.s happening$/))
+x.com,twitter.com##aside section:has(img[src*="/sports/leagues/"])
+x.com,twitter.com##aside section:has([data-who-to-follow])
+! Useless Left Nav elements - grok, premium
+x.com,twitter.com##nav[aria-label="Primary"] a[href="/i/grok"]
+x.com,twitter.com##nav[aria-label="Primary"] a[data-testid="premium-signup-tab"]
+! Useless Post elements - grok, share button (just click hold post date to copy clean url)
+x.com,twitter.com##:is(button,a,[role="button"]):has(use[href="#icon-share-ios"])
+x.com,twitter.com##article :is(button,a,[role="button"]):has(svg[data-icon^="icon-logo-grok"])
+! Disable external Hyperlinks in post
+x.com,twitter.com##article div[dir="auto"] a[href^="https://t.co/"]:style(pointer-events: none !important; cursor: text !important; color: #b266ff !important)
+! Link Cards - highlight preview block, disable hyperlink
+x.com,twitter.com##article div:has(> a > div > img[alt="Card image"]):style(outline: 2px dotted #f5c400 !important; outline-offset: 4px !important; border-radius: 8px !important)
+x.com,twitter.com##article div:has(> a > div > img[alt="Card image"]) > a:style(pointer-events: none !important; cursor: not-allowed !important)
+! Profile Page - remove inline "Who to follow" 
+x.com,twitter.com##li[data-index]:has(a[href^="/i/connect_people"])
+x.com,twitter.com##li[data-index]:has(h2:has-text(/^Who to follow$/))
+! Post view - remove discover more
+x.com,twitter.com##li[data-index]:has(h2:has-text(/^Discover more$/))
+! List posts - remove repost/retweet
+x.com,twitter.com##li[data-index]:has(a:has-text(/reposted/i))
+! Floating Grok button
+x.com,twitter.com##[data-slot="xds-dock-window"]:has(> button[aria-label="Expand Grok"])
+! Ads item in the More menu
+x.com,twitter.com##a[role="menuitem"][href^="https://ads.x.com"]
+! Explore tabs Trending, News, Sports, Entertainment
+x.com,twitter.com##a[role="tab"][href="/explore/tabs/trending"]
+x.com,twitter.com##a[role="tab"][href="/explore/tabs/news"]
+x.com,twitter.com##a[role="tab"][href="/explore/tabs/sports"]
+x.com,twitter.com##a[role="tab"][href="/explore/tabs/entertainment"]
+! Sports
+x.com,twitter.com##li:has(svg[focusable="false"])
+x.com,twitter.com##li:has(svg[focusable="false"])
+x.com,twitter.com##main ul > li[data-index="1"]:has-text(/NFL[\s\S]*NBA[\s\S]*NHL/)
+x.com,twitter.com##main ul > li:has-text(/\d+(\.\d+)?K? in live chat/)
+! Today's news block in the feed
+x.com,twitter.com##li:has(div[data-href^="/i/trending/"])
+! Trending items
+x.com,twitter.com##li:has(div[data-href*="src=trend_click"])
+! Today's News card
+x.com,twitter.com##aside section:has(h2:has-text(/Today.s News/i))
