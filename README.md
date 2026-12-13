@@ -21,9 +21,6 @@ https://raw.githubusercontent.com/FilterList/PlatformFiltersForQOL/refs/heads/ma
 https://raw.githubusercontent.com/FilterList/PlatformFiltersForQOL/refs/heads/main/TwitterFilter
 ```
 ```
-https://raw.githubusercontent.com/FilterList/PlatformFiltersForQOL/refs/heads/main/TwitterSquarePFP
-```
-```
 https://raw.githubusercontent.com/FilterList/PlatformFiltersForQOL/refs/heads/main/TwitterSavedSearches
 ```
 #### Youtube
