@@ -1,69 +1,54 @@
 ! Title: PFQ/TwitterFilter
-! Expires: 12 hours
+! Expires: 7 hours
 $removeparam=/^(s|t|a)$/,domain=x.com|twitter.com,doc
-x.com##+js(aeld, contextmenu)
-x.com##div > [aria-label="Share post"]:upward(div)
-x.com##div:has(> [data-testid$="_scores_sidebar"])
-x.com##div:has(> [data-testid$="news_sidebar"])
-x.com##[id="search-results"]
-x.com##[data-testid="typeaheadSavedSearchesContainer"]
-x.com##div > div > [role="heading"]:has-text(/news/i):upward(div):upward(div)
-! Removes Promotion
-x.com##[data-testid="super-upsell-UpsellCardRenderProperties"]
-! Disables Hyperlinks for accidental clicking
-x.com##[data-testid="tweet"] a[href*="t.co"]:style(pointer-events: none !important; cursor: text !important; color: inherit !important; text-decoration: none !important;)
-! Highlights Images that are actually deceptively URL links instead of actual images.
-x.com##a:upward([data-testid="card.layoutLarge.media"]):upward(div):upward(div):style(border:4px yellow dashed!important;)
-x.com##a:upward([data-testid="card.layoutLarge.media"]):upward(div):upward(div) a:style(font-size:20px!important; padding-bottom:10px!important;padding-top:6px!important;color:yellow!important;)
-! Removes Grok buttons / drawer
-x.com##[aria-label="Grok actions"]
-x.com##[data-testid="GrokDrawer"]
-x.com##[aria-label="Profile Summary"]
-x.com##[data-testid="GrokDrawerHeader"]:upward(div)
-! Removes premium offer
-x.com##[data-testid="sheetDialog"]:has-text(/premium/i)
-x.com##[role="complementary"]:has-text(/premium/i)
-x.com##[aria-label*="Offer extended"]
-! Removes the "For You" Section in Explore
-x.com##h1:has-text(/explore/i):upward(section:has([aria-labelledby*="accessible-list"])):upward(div)
-x.com##section:has([data-testid="eventHero"])
-! Removes (Who to Follow) on profiles/timelines
-x.com##div:has(> [aria-label$="Who to follow"])
-x.com##div[data-testid="cellInnerDiv"]>div>div>a[href^="/i/connect_people?user_id="]
-x.com##:not(div[aria-label*="Follow"]>div>div>div>div):not(div[aria-label*="Search"]>div>div>div>div):not(div[aria-label*="members"]>div>div>div>div):not(div[aria-label*="Reposts"]>div>div>div>div)>button[data-testid="UserCell"]:upward(div[data-testid^="cellInnerDiv"])
-x.com##[aria-label="who to follow" i]:upward(1)
-! Removes "Who to Follow"/birthday from profile, "get verified" on own profile
-x.com##.profile-additional-birth-me.profile-additional-birth.profile-additional-thing
-x.com##[id="wtf"]
-! Removes Twitter Blue / Verified / Premium / Grok / Communities
-x.com##[aria-label="Twitter Blue"], [aria-label="Verified"], [aria-label="Premium"], [aria-label="Subscribe to Premium"], [aria-label="Grok"], [aria-label="Communities"]
-x.com##[href="https://tweetdeck.x.com"], [href="https://ads.x.com/?ref=gl-tw-tw-twitter-ads-rweb"], [href="/jobs"], [href="/i/verified-orgs-signup"], [href="/i/premium_sign_up"], [href="/i/twitter_blue_sign_up"]
-x.com##[data-testid="sidebarColumn"] [href="/i/topics/picker/home"]:upward(section)
-x.com##[aria-label$="trending now" i]
-x.com##div[aria-label="Timeline: Trending now"]
-x.com##[aria-label="Get Verified"]:upward(1)
-! Removes app switch nag / forces scroll
-x.com###layers>div:last-of-type:has-text(Switch to the app)
-x.com##html:style(overflow: auto !important;)
-! Follow / Recommended in timeline
-x.com##article [aria-label^="Follow Topic"], article [aria-label^="Recommended Topic"]:upward(article):style(visibility: hidden !important; height:0px !important)
-! "You might like" tweets
-x.com##article [d$="2.66 6 1H5z"]:upward(article):style(visibility: hidden !important; height:0px !important)
-! My Timeline - Remove Who to follow / Topics to follow
-x.com##[aria-label="Timeline: Your Home Timeline"] div[style^="transform: translateY"][style*="position: absolute;"]:not(:first-child:has-text(/^Show \d\d? Tweets?$/)):not(:has(article, [href^="/i/status/"], [role="progressbar"])):style(visibility: hidden !important; height:0px !important)
-! Other Timelines
-x.com##[aria-label$="'s Tweets"] div[style^="transform: translateY"][style*="position: absolute;"]:not(:has(article, [href^="/i/status/"], [role="progressbar"])):style(visibility: hidden !important; height:0px !important)
-! User follows / liked / retweeted
-x.com##[aria-label^="Timeline:"] [data-testid="cellInnerDiv"]:has([d^="M4.75 3.79l4.603"]):not(:has([data-testid="unretweet"]))
-x.com##article div>svg>g>[d^="M17.863 13.44c1.477"]:upward(article):style(visibility: hidden !important; height:0px !important)
-x.com##article>div:first-child>div:first-child>div:first-child>div:first-child [d$="4.17-.514 6.67z"]:upward(article):style(visibility: hidden !important; height:0px !important)
-! Discover more / More Tweets - Conversation view suggestions
-x.com##[aria-label="Timeline: Conversation"] [data-testid="cellInnerDiv"] h2:has-text(/^(Discover more|More Tweets)$/):upward([data-testid="cellInnerDiv"]):style(visibility: hidden !important; height:0px !important)
-x.com##[aria-label="Timeline: Conversation"] [data-testid="cellInnerDiv"] h2:has-text(/^(Discover more|More Tweets)$/):upward([data-testid="cellInnerDiv"])~div
-! Analytics link, Highlights
-x.com##[aria-label*="View Tweet analytics"]
-x.com##[role="presentation"]:has-text(Highlights)
-! Explore tab
-x.com##a[href="/explore/tabs/sports_unified"], a[href="/explore/tabs/entertainment_unified"]
-! "Want to read the article first?" prompt (May break browsing)
-x.com##.r-6416eg[class*="r-"][class*="css-"]:has-text(/Want to read the article first?/)
+! Square Profile Pictures
+x.com,twitter.com##div[data-testid^="UserAvatar-"] div div div div:style(border-radius:10px!important;)
+x.com,twitter.com##div[data-testid^="UserAvatar-"] a:style(border-radius:0px!important;)
+x.com,twitter.com##div[data-testid^="UserAvatar-"] a div[style^="background-"]:style(border-radius:10px!important;)
+x.com,twitter.com##div[data-testid^="UserAvatar-"] a div[style^="background-"] div:style(border-radius:0px!important;)
+x.com,twitter.com##div[data-testid^="UserAvatar-"] a div[style^="background-"] div div[style^="background-image:"]:style(border-radius:0px!important;)
+x.com,twitter.com##[aria-label^="Verified"] g[clip-rule^="evenodd"]:upward(a):upward(div):upward(div):upward(div):upward(div):upward(div):upward(div):upward(div):upward(div):upward(div) div[data-testid^="UserAvatar-"] div div div div:style(border-radius:0px!important;)
+! Mobile Browser
+x.com,twitter.com##span[class^="text-headline2"]:has-text(/Never miss what’s happening/i):upward(div):upward(div)
+x.com,twitter.com##a[href*="ads.x.com"]
+x.com,twitter.com##a[href*="/i/premium_sign_up"]
+! Useless right Nav elements - premium, news, trending, sports, who to follow
+x.com,twitter.com##aside[aria-label="Subscribe to Premium"]:upward(div):upward(div)
+x.com,twitter.com##div[data-testid="news_sidebar"]:upward(div)
+x.com,twitter.com##div[aria-label="Timeline: Trending now"]:upward(div)
+x.com,twitter.com##div[data-testid="nfl_scores_sidebar"]:upward(div)
+x.com,twitter.com##aside[aria-label="Who to follow"]:upward(div):upward(div)
+! Useless Left Nav elements - grok, premium
+x.com,twitter.com##aside[aria-label="Subscribe to Premium"]:upward(div):upward(div)
+x.com,twitter.com##div[data-testid="news_sidebar"]:upward(div)
+x.com,twitter.com##div[aria-label="Timeline: Trending now"]:upward(div)
+x.com,twitter.com##div[data-testid="nfl_scores_sidebar"]:upward(div)
+x.com,twitter.com##aside[aria-label="Who to follow"]:upward(div):upward(div)
+! Useless Left Nav elements - grok, premium, Floating Grok button
+x.com,twitter.com##[aria-label="Grok"]
+x.com,twitter.com##[aria-label="Premium"]
+! Useless Post elements - grok, share button (just click hold post date to copy clean url)
+x.com,twitter.com##button[aria-label="Share post"]
+x.com,twitter.com##button[aria-label="Grok actions"]
+! Disable external Hyperlinks in post
+x.com,twitter.com##article div[dir="auto"] a[href^="https://t.co/"]:style(pointer-events: none !important; cursor: text !important; color: #b266ff !important)
+! Link Cards - highlight preview block, disable hyperlink
+x.com,twitter.com##article div[data-testid="card.wrapper"]:style(outline: 2px dotted #f5c400 !important; outline-offset: 4px !important; border-radius: 8px !important)
+x.com##article div[data-testid="card.wrapper"]:upward(div) div a:style(pointer-events: none !important; cursor: not-allowed !important)
+! Profile Page - remove inline "Who to follow" 
+x.com,twitter.com##:not(div[aria-label*="Follow"]>div>div>div>div):not(div[aria-label*="Search"]>div>div>div>div):not(div[aria-label*="members"]>div>div>div>div):not(div[aria-label*="Reposts"]>div>div>div>div)>button[data-testid="UserCell"]:upward(div[data-testid^="cellInnerDiv"])
+x.com,twitter.com##h2 span:has-text(/Who to Follow/i):upward(div):upward(div)
+x.com,twitter.com##div[data-testid="cellInnerDiv"]>div>div>a[href^="/i/connect_people?user_id="]
+! Post view - remove discover more
+x.com,twitter.com##[aria-label="Timeline: Conversation"] [data-testid="cellInnerDiv"] h2:has-text(/^(Discover more|More Tweets)$/):upward([data-testid="cellInnerDiv"]):style(visibility: hidden !important; height:0px !important)
+x.com,twitter.com##[aria-label="Timeline: Conversation"] [data-testid="cellInnerDiv"] h2:has-text(/^(Discover more|More Tweets)$/):upward([data-testid="cellInnerDiv"])~div
+! List posts - remove repost/retweet
+! Ads item in the More menu
+x.com,twitter.com##div a[href^="https://ads.x.com"]
+! Explore tabs Trending, News, Sports, Entertainment
+x.com,twitter.com##a[role="tab"][href="/explore/tabs/trending"]
+x.com,twitter.com##a[role="tab"][href="/explore/tabs/news"]
+x.com,twitter.com##a[role="tab"][href="/explore/tabs/sports"]
+x.com,twitter.com##a[role="tab"][href="/explore/tabs/entertainment"]
+! Explore Timeline
+x.com##[aria-label="Timeline: Explore"]
