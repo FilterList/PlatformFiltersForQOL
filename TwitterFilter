@@ -43,6 +43,7 @@ x.com,twitter.com##div[data-testid="cellInnerDiv"]>div>div>a[href^="/i/connect_p
 x.com,twitter.com##[aria-label="Timeline: Conversation"] [data-testid="cellInnerDiv"] h2:has-text(/^(Discover more|More Tweets)$/):upward([data-testid="cellInnerDiv"]):style(visibility: hidden !important; height:0px !important)
 x.com,twitter.com##[aria-label="Timeline: Conversation"] [data-testid="cellInnerDiv"] h2:has-text(/^(Discover more|More Tweets)$/):upward([data-testid="cellInnerDiv"])~div
 ! List posts - remove repost/retweet
+x.com,twitter.com##:matches-path(/i/lists) div article[data-testid="tweet"] span:has-text(/reposted/i):upward(article):upward(div[data-testid="cellInnerDiv"]):style(height: 1px !important; min-height: 0 !important; padding: 0 !important; border: 0 !important; overflow: hidden !important; visibility: hidden !important;)
 ! Ads item in the More menu
 x.com,twitter.com##div a[href^="https://ads.x.com"]
 ! Explore tabs Trending, News, Sports, Entertainment
@@ -51,4 +52,4 @@ x.com,twitter.com##a[role="tab"][href="/explore/tabs/news"]
 x.com,twitter.com##a[role="tab"][href="/explore/tabs/sports"]
 x.com,twitter.com##a[role="tab"][href="/explore/tabs/entertainment"]
 ! Explore Timeline
-x.com##[aria-label="Timeline: Explore"]
+x.com,twitter.com##[aria-label="Timeline: Explore"]
