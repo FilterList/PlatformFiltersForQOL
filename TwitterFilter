@@ -53,3 +53,4 @@ x.com,twitter.com##a[role="tab"][href="/explore/tabs/sports"]
 x.com,twitter.com##a[role="tab"][href="/explore/tabs/entertainment"]
 ! Explore Timeline
 x.com,twitter.com##[aria-label="Timeline: Explore"]
+x.com,twitter.com##[role="dialog"]:has-text(/50% off your/i)
