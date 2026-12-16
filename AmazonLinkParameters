@@ -42,3 +42,4 @@ $removeparam=dib,domain=amazon.*
 $removeparam=dib_tag,domain=amazon.*
 amazon.*##.DVWebNode-crossbenefit-modal-wrapper
 amazon.*##html:style(overflow: auto !important;)
+amazon.ca###cos-banner
