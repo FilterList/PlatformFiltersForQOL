@@ -58,3 +58,5 @@ youtube.com##ytd-compact-radio-renderer
 youtube.com##ytd-radio-renderer
 ! Hides big blocky Channel Info
 youtube.com##[id="infocards-section"][class="style-scope ytd-video-description-infocards-section-renderer"], [id="items"][class="style-scope ytd-structured-description-content-renderer"]
+! Forced Font
+youtube.com##*:style(font-family: Roboto, Arial, sans-serif !important;)
